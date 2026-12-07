@@ -1,0 +1,5 @@
+name = "my-athat-app"
+main = "worker.mjs"
+compatibility_date = "2026-12-07"
+workers_dev = false
+routes = [{ pattern = "my.athat.app", custom_domain = true }]
