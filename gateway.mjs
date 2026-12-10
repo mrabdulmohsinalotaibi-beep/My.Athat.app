@@ -1,4 +1,5 @@
 import blog from './worker.mjs';
+import {magazineRoute} from "./magazine.mjs";
 import {archiveRoute} from './archive.mjs';
 
 export default {async fetch(request,env){
@@ -8,6 +9,7 @@ export default {async fetch(request,env){
    return new Response('الأرشيف غير متاح الآن. حاول لاحقًا.',{status:503,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex, nofollow'}});
   }
  }
+ const magazine=await magazineRoute(request,env,url);if(magazine)return magazine;
  const response=await blog.fetch(request);
  if(url.origin!=='https://my.athat.app'||request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.startsWith('text/html')||typeof HTMLRewriter==='undefined')return response;
  const headers=new Headers(response.headers);

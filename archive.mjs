@@ -17,12 +17,12 @@ const acRedirect=(url,cookies=[])=>{const headers=acHeaders({location:url});cook
 const acCors={'access-control-allow-origin':DOCS_ORIGIN,'access-control-allow-credentials':'true','vary':'Origin'};
 const acJSON=(v,status=200,cors=false)=>new Response(JSON.stringify(v),{status,headers:acHeaders({'content-type':'application/json; charset=utf-8',...(cors?acCors:{})})});
 function acScreen(title,markup,status=200){
- return new Response('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+acEscape(title)+' | ماي الذات</title><link rel="stylesheet" href="/style.css"></head><body><header><div class="wrap bar"><a class="brand" href="/">ذات</a><nav><a href="/archive/">أرشيف أعمالي</a></nav></div></header><main class="wrap reader"><h1>'+acEscape(title)+'</h1>'+markup+'</main></body></html>',{status,headers:acHeaders({'content-type':'text/html; charset=utf-8'})});
+ return new Response('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+acEscape(title)+' | ماي الذات</title><link rel="stylesheet" href="/style.css"></head><body><header><div class="wrap bar"><a class="brand" href="/">ذات</a><nav><a href="/archive/">أرشيف أعمالي</a> <a href="/magazine/admin/">إدارة المجلة</a></nav></div></header><main class="wrap reader"><h1>'+acEscape(title)+'</h1>'+markup+'</main></body></html>',{status,headers:acHeaders({'content-type':'text/html; charset=utf-8'})});
 }
 function acLogin(again=false,status=200){
  return acScreen('أرشيف أعمالي','<div class="body"><p>هذا الأرشيف خاص بصاحب الحساب. اربط دخولك بحساب مستندات الذات لعرض ملفاتك المعتمدة.</p>'+(again?'<p>انتهى طلب الربط أو لم يكتمل. حاول من جديد.</p>':'')+'<p><a href="/archive/link">الدخول بحساب مستندات الذات ←</a></p></div>',status);
 }
-async function acSession(req,env){
+export async function acSession(req,env){
  const token=acCookie(req,ACSESS);if(!acID(token))return null;
  const key='session/'+await acHash(token),o=await env.MY_ARCHIVE.get(key);if(!o)return null;
  let j;try{j=await o.json()}catch{return null}
