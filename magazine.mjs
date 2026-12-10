@@ -1,5 +1,6 @@
 import {acSession} from './archive.mjs';
-import {coverArt,css,articles,legacySection} from './magazine-design.mjs';
+import {css,articles,legacySection} from './magazine-design.mjs';
+import {brandHead,brandSocial,mastLogo,editorialCover} from './magazine-brand.mjs';
 const ORIGIN='https://my.athat.app', ROOT='magazine/v1/', INDEX=ROOT+'catalog';
 const types={article:'مقال',news:'خبر',event:'فعالية',poster:'منشور توعوي',community:'مشاركة مجتمعية',issue:'عدد أسبوعي'};
 const feeds={articles:'المقالات',news:'أخبار المدرسة',events:'الفعاليات',community:'المدرسة والمجتمع',issues:'الأعداد الأسبوعية'};
@@ -14,12 +15,12 @@ const hijri=x=>dateOK(x)?new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{
 const fmt=x=>x?'<time datetime="'+e(x)+'">'+e(hijri(x))+'</time>':'';
 const unique=a=>[...new Set(a)];
 const order=(a,b)=>(b.publishedAt||b.published||'').localeCompare(a.publishedAt||a.published||'')||a.title.localeCompare(b.title,'ar');
-function hdr(priv=false){return {'content-type':'text/html; charset=utf-8','cache-control':priv?'private, no-store':'public, max-age=60','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-frame-options':'DENY','content-security-policy':"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",...(priv?{'x-robots-tag':'noindex, nofollow'}:{})}}
+function hdr(priv=false){return {'content-type':'text/html; charset=utf-8','cache-control':priv?'private, no-store':'public, max-age=60','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-frame-options':'DENY','content-security-policy':"default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",...(priv?{'x-robots-tag':'noindex, nofollow'}:{})}}
 const redirect=(to,code=303)=>new Response(null,{status:code,headers:{location:to,'cache-control':'no-store'}});
 const search='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6"/></svg>';
 function page(title,body,{path='/',priv=false,status=200,section='',script=false,desc='مجلة مدرسية رقمية: مقالات وأخبار وفعاليات ومشاركات من المدرسة والمجتمع.'}={}){
  const links=[['/','الرئيسية','home'],['/articles/','المقالات','articles'],['/news/','الأخبار','news'],['/events/','الفعاليات','events'],['/community/','المجتمع','community'],['/issues/','الأعداد','issues']];
- return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf8f0"><title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'">'+(priv?'':'<link rel="canonical" href="'+ORIGIN+path+'"><meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(desc)+'">')+'<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/magazine.css">'+(script?'<script defer src="/search.js"></script>':'')+'<body class="mag"><a class="skip" href="#main">انتقل للمحتوى</a><div class="mwrap"><header class="mhead"><div class="mtop"><strong>متوسطة العلاء بن الحضرمي · مكة المكرمة</strong><span>من المدرسة إلى المجتمع</span></div><div class="mmast"><div>مَجَلَّةٌ مَدْرَسِيَّةٌ رَقْمِيَّة</div><a href="/">مجلة ذات</a><p>بإشراف عبدالمحسن العتيبي</p></div><nav class="mnav" aria-label="أقسام المجلة">'+links.map(([u,t,k])=>'<a href="'+u+'"'+(k===section?' aria-current="page"':'')+'>'+t+'</a>').join('')+'<a href="/articles/#q" aria-label="بحث في المقالات">'+search+'</a></nav></header><main id="main">'+body+'</main><footer class="mfoot"><a href="/issues/">الأعداد السابقة</a><a href="/articles/">المقالات</a><a href="/about/">عن صاحب المجلة</a><a href="/magazine/admin/">إدارة المجلة</a></footer></div></body></html>',{status,headers:hdr(priv)});
+ return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14282b"><title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'">'+(priv?'':'<link rel="canonical" href="'+ORIGIN+path+'"><meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(desc)+'">')+'<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/magazine.css">'+brandHead+(priv?'':brandSocial)+(script?'<script defer src="/search.js"></script>':'')+'<body class="mag"><a class="skip" href="#main">انتقل للمحتوى</a><div class="mwrap"><header class="mhead"><div class="mtop"><strong>متوسطة العلاء بن الحضرمي · مكة المكرمة</strong><span>من المدرسة إلى المجتمع</span></div><div class="mmast">'+mastLogo+'<div><div class="zeyebrow">مَجَلَّةٌ مَدْرَسِيَّةٌ رَقْمِيَّة</div><a class="zword" href="/">مجلة الذات</a><p>بإشراف عبدالمحسن العتيبي</p></div></div><nav class="mnav" aria-label="أقسام المجلة">'+links.map(([u,t,k])=>'<a href="'+u+'"'+(k===section?' aria-current="page"':'')+'>'+t+'</a>').join('')+'<a href="/articles/#q" aria-label="بحث في المقالات">'+search+'</a></nav></header><main id="main">'+body+'</main><footer class="mfoot"><a href="/issues/">الأعداد السابقة</a><a href="/articles/">المقالات</a><a href="/about/">عن صاحب المجلة</a><a href="/magazine/admin/">إدارة المجلة</a></footer></div></body></html>',{status,headers:hdr(priv)});
 }
 const head=(title,href,label)=>'<div class="msection"><h2>'+e(title)+'</h2>'+(href?'<a href="'+href+'">'+e(label)+' ←</a>':'')+'</div>';
 const urlFor=x=>x.type==='issue'?'/issues/'+x.id+'/':'/magazine/'+x.id+'/';
@@ -28,12 +29,12 @@ const empty=s=>'<p class="mempty">'+e(s)+'</p>';
 const realArticle=x=>'<article class="mcard"><b>'+e(x.category)+'</b><h3><a href="/articles/'+x.id+'/">'+e(x.title)+'</a></h3><p>'+e(x.summary)+'</p></article>';
 function home(pub){
  const issue=pub.filter(x=>x.type==='issue').sort((a,b)=>b.number-a.number)[0], news=pub.filter(x=>x.type==='news'), ev=pub.filter(x=>x.type==='event'&&x.eventDate>=utcDate()).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)), community=pub.find(x=>x.type==='community');
- const hero='<section class="mcover"><div class="mphoto"><span>غلاف المجلة</span>'+coverArt+'</div><div class="mintro"><small>'+(issue?'العدد '+num(issue.number):'من المدرسة إلى المجتمع')+'</small><h1>'+e(issue?.title||'مبادرات تبدأ من الفصل ويكبر أثرها في الحي')+'</h1><p>'+e(issue?.summary||'مساحة لمقالات التوجيه الطلابي وأخبار المدرسة وفعاليات المجتمع المحلي.')+'</p><a class="mbtn" href="'+(issue?urlFor(issue):'/articles/')+'">'+(issue?'تصفّح العدد':'تصفّح المقالات')+' ←</a></div></section>';
+ const hero='<section class="mcover"><div class="zcover-art"><span class="ztag">غلاف المجلة</span>'+editorialCover+'</div><div class="mintro"><small>'+(issue?'العدد '+num(issue.number):'من المدرسة إلى المجتمع')+'</small><h1>'+e(issue?.title||'مبادرات تبدأ من الفصل ويكبر أثرها في الحي')+'</h1><p>'+e(issue?.summary||'مساحة لمقالات التوجيه الطلابي وأخبار المدرسة وفعاليات المجتمع المحلي.')+'</p><a class="mbtn" href="'+(issue?urlFor(issue):'/articles/')+'">'+(issue?'تصفّح العدد':'تصفّح المقالات')+' ←</a></div></section>';
  const daily=head('اليوم في المدرسة','/news/','كل الأخبار')+(news.length?news.slice(0,3).map(x=>'<div class="mrow"><a href="'+urlFor(x)+'">'+e(x.title)+'</a>'+fmt(x.published)+'</div>').join(''):empty('تظهر أخبار المدرسة هنا بعد نشرها.'));
  const comm=head('المدرسة والمجتمع','/magazine/propose/','اقترح مشاركة')+'<div class="mcards">'+(ev[0]?card(ev[0]):'<article class="mcard"><b>الفعاليات القادمة</b><p>لا توجد فعاليات معلنة حاليًا.</p></article>')+(community?card(community):'<article class="mcard"><b>مشاركات المجتمع</b><p>نسعد بمقترحات المدرسة والأسر والمجتمع المحلي.</p></article>')+'</div>';
  const modern=pub.filter(x=>x.type==='article'||x.type==='poster').slice(0,2);
  const reading='<section id="articles">'+head('من مقالات المجلة','/articles/','كل المقالات')+'<div class="mcards">'+modern.map(card).join('')+articles.slice(0,4-modern.length).map(realArticle).join('')+'</div></section>';
- return page('مجلة ذات | عبدالمحسن العتيبي','<div class="mgrid"><div>'+hero+'</div><div>'+daily+comm+'</div></div>'+reading,{section:'home'});
+ return page('مجلة الذات | عبدالمحسن العتيبي','<div class="mgrid"><div>'+hero+'</div><div>'+daily+comm+'</div></div>'+reading,{section:'home'});
 }
 const escBody=s=>e(s).split(/\n\s*\n+/).map(t=>'<p>'+t.replace(/\n/g,'<br>')+'</p>').join('');
 const navLink=()=>'<p><a href="/magazine/admin/">العودة إلى إدارة المجلة ←</a></p>';
@@ -45,19 +46,19 @@ function feed(f,pub){
  if(f==='articles'){
  const extra=rows.map(x=>'<article class="card" data-article="magazine"><div class="meta"><span>'+e(types[x.type])+'</span>'+fmt(x.published)+'</div><h3><a href="'+urlFor(x)+'">'+e(x.title)+'</a></h3><p>'+e(x.summary)+'</p></article>').join('');
  const html=legacySection.replace('<div class="posts">','<div class="posts">'+extra).replace('عدد المقالات: ٣٩','عدد المقالات: '+num(articles.length+rows.length));
- return page('المقالات | مجلة ذات','<h1 class="mpagetitle">مقالات مجلة ذات</h1>'+html,{path:'/articles/',section:f,script:true});
+ return page('المقالات | مجلة الذات','<h1 class="mpagetitle">مقالات مجلة الذات</h1>'+html,{path:'/articles/',section:f,script:true});
  }
  const fallback={news:'لا توجد أخبار منشورة بعد.',events:'لا توجد فعاليات منشورة بعد.',community:'لا توجد مشاركات منشورة بعد.',issues:'لم يصدر العدد الأول بعد.'};
- return page(feeds[f]+' | مجلة ذات','<h1 class="mpagetitle">'+feeds[f]+'</h1>'+(f==='community'?'<p><a class="mbtn inv" href="/magazine/propose/">اقترح مشاركة</a></p>':'')+(rows.length?'<div class="mcards">'+rows.map(card).join('')+'</div>':empty(fallback[f])),{section:f,path:'/'+f+'/'});
+ return page(feeds[f]+' | مجلة الذات','<h1 class="mpagetitle">'+feeds[f]+'</h1>'+(f==='community'?'<p><a class="mbtn inv" href="/magazine/propose/">اقترح مشاركة</a></p>':'')+(rows.length?'<div class="mcards">'+rows.map(card).join('')+'</div>':empty(fallback[f])),{section:f,path:'/'+f+'/'});
 }
 function details(x,pub){
  const refs=(x.refs||[]).map(ref=>idOK(ref)?pub.find(y=>y.id===ref&&y.type!=='issue'):articles.find(y=>y.id===ref)).filter(Boolean);
  const extras=x.type==='issue'?head('في هذا العدد')+'<div class="mcards">'+refs.map(y=>y.type?card(y):realArticle(y)).join('')+'</div>':'';
  const title=x.type==='issue'?'العدد '+num(x.number)+' · '+x.title:x.title;
  const share='https://wa.me/?text='+encodeURIComponent(x.title+'\n'+ORIGIN+urlFor(x));
- return page(title+' | مجلة ذات','<article class="mread"><div class="mkicker">'+e(types[x.type])+' · '+fmt(x.published)+'</div><h1>'+e(title)+'</h1><p class="mlead">'+e(x.summary)+'</p>'+(x.type==='event'&&x.eventDate?'<p class="mdateline">موعد الفعالية: '+fmt(x.eventDate)+(x.place?' · '+e(x.place):'')+'</p>':'')+escBody(x.body)+extras+'<p><a class="mbtn inv" rel="noopener noreferrer" href="'+share+'">شارك على واتساب</a></p></article>',{path:urlFor(x),section:x.type==='issue'?'issues':x.type==='event'?'events':x.type==='news'?'news':x.type==='community'?'community':'articles',desc:x.summary});
+ return page(title+' | مجلة الذات','<article class="mread"><div class="mkicker">'+e(types[x.type])+' · '+fmt(x.published)+'</div><h1>'+e(title)+'</h1><p class="mlead">'+e(x.summary)+'</p>'+(x.type==='event'&&x.eventDate?'<p class="mdateline">موعد الفعالية: '+fmt(x.eventDate)+(x.place?' · '+e(x.place):'')+'</p>':'')+escBody(x.body)+extras+'<p><a class="mbtn inv" rel="noopener noreferrer" href="'+share+'">شارك على واتساب</a></p></article>',{path:urlFor(x),section:x.type==='issue'?'issues':x.type==='event'?'events':x.type==='news'?'news':x.type==='community'?'community':'articles',desc:x.summary});
 }
-function bad(title,status=400,priv=true){return page(title+' | مجلة ذات','<h1 class="mpagetitle">'+e(title)+'</h1><p><a href="/">العودة إلى المجلة</a></p>',{priv,status})}
+function bad(title,status=400,priv=true){return page(title+' | مجلة الذات','<h1 class="mpagetitle">'+e(title)+'</h1><p><a href="/">العودة إلى المجلة</a></p>',{priv,status})}
 async function readForm(req){
  if(req.headers.get('origin')!==ORIGIN||!req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||!req.body)return null;
  const stream=req.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});let size=0,out='';
@@ -77,10 +78,10 @@ async function inbox(b){
  const days=(await b.list({prefix:ROOT+'inbox/',limit:1000})).objects.slice(-14).reverse();
  return (await Promise.all(days.map(o=>read(b,o.key)))).flatMap(o=>Array.isArray(o.data)?o.data:[]).slice(0,120);
 }
-function proposalPage(ok=false){return page('اقترح مشاركة | مجلة ذات','<div class="mread"><h1>اقترح مشاركة</h1>'+(ok?'<p>وصل اقتراحك للمراجعة. لا يظهر في المجلة إلا بعد اعتماده.</p>':'<p>عندك فكرة لمقال أو فعالية مدرسية أو مبادرة من الحي؟ أرسلها للتحرير والمراجعة. لا تكتب بيانات الطلاب أو أرقام التواصل هنا.</p>'+formStart('/magazine/propose/')+field('عنوان المقترح','title','',120,'input',true)+field('فكرة المشاركة','body','',2200,'textarea',true)+submit('intent','send','إرسال للمراجعة')+'</form>')+'</div>',{priv:true,path:'/magazine/propose/'});}
+function proposalPage(ok=false){return page('اقترح مشاركة | مجلة الذات','<div class="mread"><h1>اقترح مشاركة</h1>'+(ok?'<p>وصل اقتراحك للمراجعة. لا يظهر في المجلة إلا بعد اعتماده.</p>':'<p>عندك فكرة لمقال أو فعالية مدرسية أو مبادرة من الحي؟ أرسلها للتحرير والمراجعة. لا تكتب بيانات الطلاب أو أرقام التواصل هنا.</p>'+formStart('/magazine/propose/')+field('عنوان المقترح','title','',120,'input',true)+field('فكرة المشاركة','body','',2200,'textarea',true)+submit('intent','send','إرسال للمراجعة')+'</form>')+'</div>',{priv:true,path:'/magazine/propose/'});}
 async function admin(req,url,b){
  const s=await acSession(req,{MY_ARCHIVE:b});
- if(!s)return page('إدارة مجلة ذات','<div class="mread"><h1>إدارة المجلة</h1><p>هذه اللوحة لصاحب المجلة فقط. بعد تسجيل الدخول، افتح «إدارة المجلة» من رابطها في الأرشيف أو تذييل المجلة.</p><p><a class="mbtn inv" href="/archive/link">الدخول بحساب مستندات الذات</a></p></div>',{priv:true,status:401});
+ if(!s)return page('إدارة مجلة الذات','<div class="mread"><h1>إدارة المجلة</h1><p>هذه اللوحة لصاحب المجلة فقط. بعد تسجيل الدخول، افتح «إدارة المجلة» من رابطها في الأرشيف أو تذييل المجلة.</p><p><a class="mbtn inv" href="/archive/link">الدخول بحساب مستندات الذات</a></p></div>',{priv:true,status:401});
  const {data,etag}=await mlist(b);const records=data.records;
  if(req.method==='POST'&&url.pathname==='/magazine/admin/save'){
   const f=await readForm(req);if(!f||f.get('csrf')!==s.csrf)return bad('هذا الطلب غير معتمد',403);
@@ -110,11 +111,11 @@ async function admin(req,url,b){
   if(!match&&editId&&editId!=='new')return bad('المادة غير موجودة',404);
   const suggested=proposal&&(await inbox(b)).find(x=>x.id===proposal);
   if(proposal&&(!suggested||records.some(x=>x.proposal===proposal)))return bad('المقترح غير متاح',404);
-  return page('تحرير مادة | مجلة ذات',navLink()+'<h1 class="mpagetitle">'+(match?'تعديل المادة':'إضافة مادة')+'</h1>'+edit(s,match||(suggested?{type:'community',title:suggested.title,summary:suggested.body.slice(0,240),body:suggested.body}:null),records,etag,suggested?.id),{priv:true});
+  return page('تحرير مادة | مجلة الذات',navLink()+'<h1 class="mpagetitle">'+(match?'تعديل المادة':'إضافة مادة')+'</h1>'+edit(s,match||(suggested?{type:'community',title:suggested.title,summary:suggested.body.slice(0,240),body:suggested.body}:null),records,etag,suggested?.id),{priv:true});
  }
  const pending=(await inbox(b)).filter(x=>!records.some(y=>y.proposal===x.id));
  const msg=url.searchParams.get('saved');
- return page('إدارة مجلة ذات','<h1 class="mpagetitle">إدارة المجلة</h1>'+(msg==='publish'||msg==='draft'?'<p class="mempty" role="status">'+(msg==='publish'?'نُشرت المادة.':'حُفظت المسودة.')+'</p>':'')+'<p><a class="mbtn inv" href="?edit=new">إضافة مادة +</a></p>'+head('مواد المجلة')+(records.length?records.slice().sort((a,b)=>b.updated.localeCompare(a.updated)).map(x=>'<div class="mrow"><a href="?edit='+x.id+'">'+e(x.title)+'</a><span>'+e(types[x.type])+' · '+(x.status==='published'?'<a href="'+urlFor(x)+'">منشور ↗</a>':'مسودة خاصة')+'</span></div>').join(''):empty('ابدأ بإضافة خبر أو مقال أو فعالية أو عدد أسبوعي.'))+head('مقترحات للمراجعة')+(pending.length?pending.map(x=>'<div class="mrow"><a href="?proposal='+x.id+'">'+e(x.title)+'</a><span>فتح للمراجعة</span></div>').join(''):empty('لا توجد مقترحات جديدة.'))+'<p class="mnote">مقالاتك السابقة تظهر ضمن <a href="/articles/">مقالات المجلة</a> بروابطها الأصلية.</p>',{priv:true});
+ return page('إدارة مجلة الذات','<h1 class="mpagetitle">إدارة المجلة</h1>'+(msg==='publish'||msg==='draft'?'<p class="mempty" role="status">'+(msg==='publish'?'نُشرت المادة.':'حُفظت المسودة.')+'</p>':'')+'<p><a class="mbtn inv" href="?edit=new">إضافة مادة +</a></p>'+head('مواد المجلة')+(records.length?records.slice().sort((a,b)=>b.updated.localeCompare(a.updated)).map(x=>'<div class="mrow"><a href="?edit='+x.id+'">'+e(x.title)+'</a><span>'+e(types[x.type])+' · '+(x.status==='published'?'<a href="'+urlFor(x)+'">منشور ↗</a>':'مسودة خاصة')+'</span></div>').join(''):empty('ابدأ بإضافة خبر أو مقال أو فعالية أو عدد أسبوعي.'))+head('مقترحات للمراجعة')+(pending.length?pending.map(x=>'<div class="mrow"><a href="?proposal='+x.id+'">'+e(x.title)+'</a><span>فتح للمراجعة</span></div>').join(''):empty('لا توجد مقترحات جديدة.'))+'<p class="mnote">مقالاتك السابقة تظهر ضمن <a href="/articles/">مقالات المجلة</a> بروابطها الأصلية.</p>',{priv:true});
 }
 async function proposal(req,url,b){
  if(req.method==='GET')return proposalPage(url.searchParams.get('sent')==='1');

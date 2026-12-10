@@ -17,7 +17,7 @@ function api(b,p,{owner=false,fields,foreign=false}={}){
 const defaults={type:'news',title:'خبر تجريبي',summary:'هذه نبذة اختبارية',body:'نص اختبار في بيئة معزولة',id:'',intent:'draft',csrf,etag:''};
 test('public routes, legacy posts, owner gating, proposals, publishing and weekly issue',async()=>{
  const b=new Bucket();await b.put('session/'+createHash('sha256').update(token).digest('hex'),JSON.stringify({owner:'c'.repeat(64),csrf,exp:Date.now()+120000}));
- const home=await (await api(b,'/')).text();assert.match(home,/مجلة ذات/);assert.doesNotMatch(home,/انطلاق أسبوع الانضباط/);
+ const home=await (await api(b,'/')).text();assert.match(home,/مجلة الذات/);assert.doesNotMatch(home,/انطلاق أسبوع الانضباط/);
  const articles=await (await api(b,'/articles/')).text();assert.equal((articles.match(/data-article=/g)||[]).length,39);
  for(const [,p] of articles.matchAll(/href="(\/articles\/\d+\/)"/g)){assert.equal((await api(b,p)).status,200);}
  assert.equal((await api(b,'/archive/')).status,401);
